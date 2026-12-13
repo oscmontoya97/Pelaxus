@@ -3,199 +3,328 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pelaxus Beauty Center</title>
+<title>Pelaxus · Especialistas en pelinegras · Medellín</title>
 <meta name="description" content="Pelaxus Beauty Center, salón de belleza en Medellín especialista en cabello negro: tinte negro, terapias capilares, uñas, cejas, pestañas y maquillaje. Agenda tu cita por WhatsApp.">
+<meta name="theme-color" content="#f3efe9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0c0b'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='40' font-style='italic' fill='%23f3efe9' text-anchor='middle'%3Ep%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#6b6b6b;--line:#e5e5e5;--stone:#efedeb}
+:root{
+  color-scheme:light;
+  --bone:#f3efe9;      /* fondo: blanco hueso, no blanco puro */
+  --ink:#0e0c0b;       /* negro tinta */
+  --soft:#6f6862;      /* texto secundario */
+  --line:#d9d2c9;
+  --wine:#5b1a20;      /* acento: vino profundo */
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:clamp(18px,3.4vw,52px);
+}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 15px/1.6 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bone);color:var(--ink);font:400 15px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.u{text-transform:uppercase;font-size:13px;font-weight:400;letter-spacing:.02em}
-.pad{padding-inline:max(2.5vw,16px)}
-a:focus-visible,button:focus-visible{outline:1px solid #000;outline-offset:3px}
+.lab{font:500 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.soft{color:var(--soft)}
+.pad{padding-inline:var(--gut)}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.it{font-style:italic}
+.wine{color:var(--wine)}
 
-header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding-block:16px}
-.burger{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;align-content:center;gap:9px}
-.burger i{display:block;height:1px;background:#000;width:44px}
-.logo{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:400;font-size:clamp(30px,4.4vw,52px);line-height:1;letter-spacing:.02em;justify-self:center}
-.hlinks{display:flex;gap:22px;align-items:center}
-.hlinks a{border-bottom:1px solid transparent}
-.hlinks a:hover{border-color:#000}
-.hlinks .res{border:1px solid #000;padding:9px 16px}
-.hlinks .res:hover{background:#000;color:#fff}
-@media(max-width:700px){.hlinks .ig{display:none}}
+/* Firma: la hebra. Un mechón ondulado que se repite como símbolo de marca */
+.strand{display:inline-block;width:14px;height:44px;color:currentColor;vertical-align:middle}
 
-.menu{position:fixed;inset:0;z-index:20;background:#fff;padding:22px max(2.5vw,16px);display:none;flex-direction:column;gap:6px}
-.menu.open{display:flex}
-.menu button{align-self:flex-start;width:44px;height:44px;border:0;background:none;font-size:30px;font-weight:300;cursor:pointer;padding:0;margin-bottom:24px}
-.menu a{font-family:"Bodoni Moda",Didot,serif;font-size:clamp(30px,5vw,48px);line-height:1.3}
-.menu a:hover{font-style:italic}
-.menu p{margin-top:auto;color:var(--mute)}
+/* ——— Cabecera ——— */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bone) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.hbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
+.mbtn{justify-self:start;background:none;border:0;padding:10px 0;cursor:pointer;display:flex;align-items:center;gap:12px;color:inherit}
+.mbtn i{display:grid;gap:5px}
+.mbtn i b{display:block;width:22px;height:1px;background:currentColor}
+.mbtn i b:last-child{width:14px}
+.wordmark{font-family:var(--serif);font-size:30px;line-height:1;letter-spacing:.01em;display:flex;align-items:baseline;gap:1px}
+.wordmark em{font-style:italic;color:var(--wine)}
+.hright{justify-self:end;display:flex;gap:26px;align-items:center}
+.hright a.ln{position:relative}
+.hright a.ln::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.hright a.ln:hover::after{transform:scaleX(1)}
+.pill{border:1px solid var(--ink);border-radius:999px;padding:10px 18px;transition:background .25s,color .25s}
+.pill:hover{background:var(--ink);color:var(--bone)}
+@media(max-width:720px){.hright .ln,.mbtn span{display:none}.wordmark{font-size:26px}}
 
-.hero{position:relative}
-.hero .imgs{display:grid;grid-template-columns:1fr 1fr 1fr}
-.hero img{width:100%;height:min(92vh,880px);object-fit:cover}
-.hero .cap{position:absolute;left:max(2.5vw,16px);bottom:28px;background:#fff;padding:18px 22px;max-width:380px}
-.hero .cap h1{font-family:"Bodoni Moda",Didot,serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.05;margin:6px 0 12px}
-.hero .cap a{border-bottom:1px solid #000}
-@media(max-width:700px){.hero .imgs{grid-template-columns:1fr 1fr}.hero img:nth-child(3){display:none}.hero img{height:72vh}.hero .cap{position:static;max-width:none;padding:22px max(2.5vw,16px)}}
+/* ——— Menú ——— */
+.menu{position:fixed;inset:0;z-index:30;background:var(--ink);color:var(--bone);display:none;grid-template-rows:auto 1fr auto;padding:0 var(--gut) 28px}
+.menu.open{display:grid}
+.menu .top{display:flex;justify-content:space-between;align-items:center;height:68px}
+.menu .top button{background:none;border:0;color:inherit;cursor:pointer;padding:10px 0}
+.menu nav{align-self:center;display:grid;gap:4px}
+.menu nav a{font-family:var(--serif);font-size:clamp(40px,8vw,92px);line-height:1.02;display:flex;align-items:baseline;gap:18px}
+.menu nav a small{font:500 11px var(--sans);letter-spacing:.16em;color:#8a817a;width:28px}
+.menu nav a:hover{font-style:italic}
+.menu .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:#8a817a}
 
-.cats{display:flex;gap:26px;overflow-x:auto;padding-block:22px;border-bottom:1px solid var(--line);white-space:nowrap}
-.cats a{flex:none;color:var(--mute)}
-.cats a:hover,.cats a.on{color:#000}
-.sec{padding-block:clamp(40px,6vw,80px)}
-.sec h2{font-family:"Bodoni Moda",Didot,serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin:0 0 6px}
-.sec .sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+/* ——— Portada ——— */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--gut);padding-top:clamp(28px,5vw,72px);padding-bottom:clamp(48px,7vw,110px);align-items:end}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,10.4vw,168px);line-height:.88;letter-spacing:-.02em;margin:22px 0 0}
+.hero h1 .it{color:var(--wine)}
+.hero .intro{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;margin-top:clamp(28px,4vw,52px);max-width:520px}
+.hero .intro p{margin:0;font-size:16px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 24px;border:1px solid var(--ink);transition:background .25s,color .25s}
+.btn.solid{background:var(--ink);color:var(--bone)}
+.btn.solid:hover{background:var(--wine);border-color:var(--wine)}
+.btn:not(.solid):hover{background:var(--ink);color:var(--bone)}
+.hero .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.hero .pics figure{margin:0}
+.hero .pics img{width:100%;aspect-ratio:337/600;object-fit:cover}
+.hero .pics figure:first-child{transform:translateY(-14%)}
+.hero figcaption{display:flex;justify-content:space-between;padding-top:8px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.hero .pics figure:first-child{transform:none}}
 
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 6px}
-.item .ph{aspect-ratio:2/3;overflow:hidden;background:var(--stone)}
-.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.item:hover .ph img{transform:scale(1.03)}
-.item .meta{display:flex;justify-content:space-between;gap:10px;padding:10px 2px 0}
-.item .meta span:last-child{color:var(--mute)}
-.item p{margin:2px 2px 0;color:var(--mute);font-size:14px}
-.ph.txt{display:grid;place-items:center;text-align:center;padding:20px}
-.ph.txt b{font-family:"Bodoni Moda",Didot,serif;font-weight:400;font-size:clamp(28px,3vw,40px);font-style:italic}
-.item:hover .ph.txt{background:#000;color:#fff}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){.item .ph img{transition:none}.item:hover .ph img{transform:none}}
+/* ——— Cinta ——— */
+.ribbon{border-block:1px solid var(--ink);overflow:hidden;white-space:nowrap;padding-block:14px}
+.ribbon div{display:inline-flex;gap:38px;animation:slide 38s linear infinite;font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);font-style:italic}
+.ribbon span{display:inline-flex;align-items:center;gap:38px}
+.ribbon span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--wine)}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.ribbon div{animation:none}}
 
-.edit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
-.edit img{width:100%;height:100%;min-height:520px;max-height:860px;object-fit:cover}
-.edit .tx{padding:clamp(28px,6vw,96px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center}
-.edit .tx h2{font-family:"Bodoni Moda",Didot,serif;font-weight:400;font-size:clamp(40px,5.6vw,76px);line-height:1;margin:10px 0 22px}
-.edit ol{list-style:none;padding:0;margin:8px 0 30px;border-top:1px solid var(--line)}
-.edit li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
-.edit li span:last-child{color:var(--mute)}
-.edit .tx p{max-width:46ch}
-.line-btn{align-self:flex-start;border:1px solid #000;padding:14px 26px}
-.line-btn:hover{background:#000;color:#fff}
-@media(max-width:800px){.edit{grid-template-columns:minmax(0,1fr)}.edit img{min-height:0;height:70vh}}
+/* ——— Manifiesto ——— */
+.manifesto{padding-block:clamp(64px,10vw,150px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:var(--gut)}
+.manifesto p{font-family:var(--serif);font-size:clamp(30px,4.2vw,62px);line-height:1.08;margin:0;letter-spacing:-.01em;max-width:20ch}
+.manifesto p .it{color:var(--wine)}
+@media(max-width:720px){.manifesto{grid-template-columns:minmax(0,1fr)}}
 
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.strip img{width:100%;aspect-ratio:2/3;object-fit:cover}
-.strip-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-.strip-head a{border-bottom:1px solid #000}
-@media(max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ——— Servicios: índice editorial ——— */
+.services{padding-bottom:clamp(64px,9vw,130px)}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.shead h2,.h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,96px);line-height:.92;letter-spacing:-.02em;margin:10px 0 0}
+.shead p{max-width:36ch;margin:0}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);position:relative}
+.idx li a{display:grid;grid-template-columns:56px minmax(0,1.2fr) minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .35s,color .25s}
+.idx .n{color:var(--soft)}
+.idx .t{font-family:var(--serif);font-size:clamp(30px,3.6vw,52px);line-height:1}
+.idx .d{color:var(--soft)}
+.idx .go{display:flex;align-items:center;gap:8px;opacity:.45;transition:opacity .25s}
+.idx .go svg{width:18px;height:18px;transition:transform .3s}
+.idx li a:hover{padding-left:14px}
+.idx li a:hover .t{font-style:italic;color:var(--wine)}
+.idx li a:hover .go{opacity:1}
+.idx li a:hover .go svg{transform:translateX(4px)}
+.peek{position:fixed;z-index:5;width:200px;aspect-ratio:337/600;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.94);transition:opacity .25s,transform .25s;object-fit:cover}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(max-width:720px){
+  .idx li a{grid-template-columns:34px minmax(0,1fr) auto;row-gap:2px}
+  .idx .d{grid-column:2;grid-row:2;font-size:14px}
+  .idx .go{grid-row:1/3;grid-column:3}
+  .idx .go span{display:none}
+  .peek{display:none}
+}
+@media(hover:none){.peek{display:none}}
 
-.gift{background:#000;color:#fff;text-align:center;padding-block:clamp(56px,9vw,120px)}
-.gift h2{font-family:"Bodoni Moda",Didot,serif;font-weight:400;font-size:clamp(36px,6vw,80px);line-height:1;margin:12px 0 18px}
-.gift p{color:#bdbdbd;margin:0 auto 30px;max-width:44ch}
-.gift a{display:inline-block;border:1px solid #fff;padding:14px 28px}
-.gift a:hover{background:#fff;color:#000}
+/* ——— Cristal Shine ——— */
+.ritual{background:var(--ink);color:var(--bone);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gut);padding-block:clamp(64px,9vw,130px);align-items:center}
+.ritual .ph{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ritual .ph img{width:100%;aspect-ratio:337/600;object-fit:cover}
+.ritual .ph img:last-child{margin-top:22%}
+.ritual .h2{font-size:clamp(56px,8vw,128px)}
+.ritual .h2 .it{color:#c9a9a6}
+.ritual p.lead{font-size:17px;max-width:42ch;color:#cfc8c0;margin:22px 0 34px}
+.steps{list-style:none;margin:0 0 38px;padding:0;counter-reset:s;border-top:1px solid #3a3532}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-bottom:1px solid #3a3532;counter-increment:s}
+.steps li::before{content:"0" counter(s);font:500 11px/2 var(--sans);letter-spacing:.16em;color:#8a817a}
+.steps li span:last-child{color:#8a817a}
+.ritual .btn{border-color:var(--bone)}
+.ritual .btn:hover{background:var(--bone);color:var(--ink)}
+@media(max-width:860px){.ritual{grid-template-columns:minmax(0,1fr)}}
 
-.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;border-top:1px solid var(--line)}
-.info div p{margin:8px 0 0;color:var(--mute)}
-.info div a{border-bottom:1px solid #000;color:#000}
-@media(max-width:900px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.info{grid-template-columns:minmax(0,1fr)}}
+/* ——— Resultados ——— */
+.gallery{padding-block:clamp(64px,9vw,130px)}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:34px;align-items:start}
+.mosaic figure{margin:0}
+.mosaic img{width:100%;aspect-ratio:337/600;object-fit:cover}
+.mosaic figcaption{display:flex;justify-content:space-between;gap:10px;padding-top:9px}
+.mosaic figure:nth-child(even){margin-top:16%}
+@media(max-width:720px){.mosaic{grid-template-columns:1fr 1fr;row-gap:24px}.mosaic figure:nth-child(even){margin-top:22%}}
+.more{display:inline-flex;margin-top:34px}
 
-footer{border-top:1px solid var(--line);padding-block:34px 28px}
-footer .big{font-family:"Bodoni Moda",Didot,serif;font-size:clamp(56px,17vw,260px);line-height:.9;letter-spacing:.01em;margin:0 0 20px;white-space:nowrap;overflow:hidden}
-footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;color:var(--mute)}
+/* ——— Regalo ——— */
+.gift{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gut);align-items:center;padding-block:clamp(56px,8vw,110px);border-top:1px solid var(--ink)}
+.gift .h2{font-size:clamp(52px,9vw,150px)}
+.gift .h2 .it{color:var(--wine)}
+.gift p{max-width:40ch;margin:18px 0 0;font-size:16px}
+.ticket{width:min(320px,80vw);aspect-ratio:3/4;background:var(--ink);color:var(--bone);border-radius:6px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-4deg);transition:transform .4s;position:relative}
+.ticket:hover{transform:rotate(0)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:62%;width:22px;height:22px;border-radius:50%;background:var(--bone)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket .wm{font-family:var(--serif);font-size:44px;line-height:1}
+.ticket .wm em{color:#c9a9a6}
+.ticket .row{display:flex;justify-content:space-between;align-items:end;border-top:1px dashed #4a4440;padding-top:16px}
+@media(max-width:780px){.gift{grid-template-columns:minmax(0,1fr)}.ticket{justify-self:center;margin-top:10px}}
 
-.wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9;background:#000;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:10px}
+/* ——— Visítanos ——— */
+.visit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;padding-block:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+.visit p{margin:10px 0 0}
+.visit a.u{border-bottom:1px solid var(--ink)}
+@media(max-width:900px){.visit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.visit{grid-template-columns:minmax(0,1fr)}}
+
+/* ——— Pie ——— */
+footer{background:var(--ink);color:var(--bone);padding-top:clamp(48px,6vw,80px);padding-bottom:28px;overflow:hidden}
+footer .big{font-family:var(--serif);font-size:clamp(96px,30vw,480px);line-height:.95;letter-spacing:-.03em;margin:0;white-space:nowrap;display:flex;align-items:flex-end}
+footer .big em{color:#c9a9a6}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;color:#8a817a;margin-top:34px;padding-top:18px;border-top:1px solid #2e2a27}
+footer .row a:hover{color:var(--bone)}
+
+/* ——— WhatsApp ——— */
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:9;background:var(--ink);color:var(--bone);border-radius:999px;padding:13px 20px 13px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(14,12,11,.18);transition:background .25s}
 .wa svg{width:20px;height:20px}
-.wa:hover{background:#333}
+.wa:hover{background:var(--wine)}
+
+/* Aparición suave */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 
-<header class="pad">
-  <button class="burger" id="open" aria-label="Abrir menú"><i></i><i></i></button>
-  <a class="logo" href="#inicio">PELAXUS</a>
-  <nav class="hlinks u">
-    <a class="ig" href="https://www.instagram.com/pelaxus__/" target="_blank" rel="noopener">Instagram</a>
-    <a class="res" href="https://wa.me/573122260558?text=Hola%20Pelaxus%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">Reservar</a>
-  </nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="hebra" viewBox="0 0 14 44"><path d="M7 1c5 6-5 10 0 16s-5 10 0 16 -2 9 0 10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="flecha" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+</svg>
+
+<header class="pad" id="top">
+  <div class="hbar">
+    <button class="mbtn lab" id="open" aria-label="Abrir menú" aria-expanded="false"><i><b></b><b></b></i><span>Menú</span></button>
+    <a class="wordmark" href="#inicio" aria-label="Pelaxus, inicio">pela<em>x</em>us</a>
+    <nav class="hright lab">
+      <a class="ln" href="https://www.instagram.com/pelaxus__/" target="_blank" rel="noopener">Instagram</a>
+      <a class="pill" href="https://wa.me/573122260558?text=Hola%20Pelaxus%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">Agendar cita</a>
+    </nav>
+  </div>
 </header>
 
-<div class="menu" id="menu" role="dialog" aria-label="Menú">
-  <button id="close" aria-label="Cerrar menú">×</button>
-  <a href="#servicios">Servicios</a>
-  <a href="#cristal-shine">Cristal Shine</a>
-  <a href="#resultados">Resultados</a>
-  <a href="#regalo">Bonos de regalo</a>
-  <a href="#visitanos">Visítanos</a>
-  <p class="u">Cra 50 # 21-121, local 42 · Urbanity · Medellín</p>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú">
+  <div class="top">
+    <span class="wordmark">pela<em>x</em>us</span>
+    <button class="lab" id="close" aria-label="Cerrar menú">Cerrar ✕</button>
+  </div>
+  <nav>
+    <a href="#servicios"><small>01</small>Servicios</a>
+    <a href="#cristal-shine"><small>02</small>Cristal Shine</a>
+    <a href="#resultados"><small>03</small>Resultados</a>
+    <a href="#regalo"><small>04</small>Regala Pelaxus</a>
+    <a href="#visitanos"><small>05</small>Visítanos</a>
+  </nav>
+  <div class="foot lab"><span>Cra 50 # 21-121, local 42 · Urbanity · Medellín</span><span>312 226 0558</span></div>
 </div>
 
-<section class="hero" id="inicio">
-  <div class="imgs">
-    <img src="img/retrato.jpg" alt="Clienta con cabello negro liso, largo y brillante">
-    <img src="img/tinte.jpg" alt="Cabello negro liso visto de espaldas">
-    <img src="img/ondas.jpg" alt="Cabello negro con ondas definidas">
+<main id="inicio">
+
+<section class="hero pad">
+  <div>
+    <div class="lab soft">Beauty Center · Medellín</div>
+    <h1>El negro<br>es nuestro <span class="it">idioma.</span></h1>
+    <div class="intro">
+      <svg class="strand wine" aria-hidden="true"><use href="#hebra"/></svg>
+      <p>Somos especialistas en pelinegras. Tinte, brillo y cuidado para que tu cabello negro se vea profundo, sano y tuyo.</p>
+    </div>
+    <div class="cta lab">
+      <a class="btn solid" href="https://wa.me/573122260558?text=Hola%20Pelaxus%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">Agendar por WhatsApp</a>
+      <a class="btn" href="#servicios">Ver servicios</a>
+    </div>
   </div>
-  <div class="cap">
-    <div class="u">Pelaxus Beauty Center · Medellín</div>
-    <h1>Especialistas en pelinegras</h1>
-    <a class="u" href="#servicios">Descubrir servicios</a>
+  <div class="pics">
+    <figure><img src="img/retrato.jpg" alt="Clienta con cabello negro liso, largo y brillante" fetchpriority="high"><figcaption class="lab"><span>Liso espejo</span><span class="soft">N°01</span></figcaption></figure>
+    <figure><img src="img/ondas.jpg" alt="Cabello negro con ondas definidas"><figcaption class="lab"><span>Ondas</span><span class="soft">N°02</span></figcaption></figure>
   </div>
 </section>
 
-<nav class="cats pad u" aria-label="Servicios">
-  <a class="on" href="#servicios">Ver todo</a><a href="#servicios">Tinte negro</a><a href="#cristal-shine">Terapias capilares</a><a href="#servicios">Liso</a><a href="#servicios">Ondas</a><a href="#servicios">Uñas</a><a href="#servicios">Cejas</a><a href="#servicios">Pestañas</a><a href="#servicios">Makeup</a>
-</nav>
+<div class="ribbon" aria-hidden="true"><div>
+  <span>Tinte negro</span><span>Cristal Shine</span><span>Liso pulido</span><span>Ondas</span><span>Uñas</span><span>Cejas</span><span>Pestañas</span><span>Makeup</span>
+  <span>Tinte negro</span><span>Cristal Shine</span><span>Liso pulido</span><span>Ondas</span><span>Uñas</span><span>Cejas</span><span>Pestañas</span><span>Makeup</span>
+</div></div>
 
-<section class="sec pad" id="servicios">
-  <h2>Servicios</h2>
-  <p class="sub">Todo lo que una pelinegra necesita, en un solo lugar. Precios según valoración del cabello.</p>
-  <div class="grid" id="grid"></div>
+<section class="manifesto pad">
+  <div class="lab soft">Nuestra idea</div>
+  <p class="rv">No existe un solo negro. Hay negros azulados, cálidos, de <span class="it">brillo espejo.</span> Nosotras encontramos el tuyo.</p>
 </section>
 
-<section class="edit" id="cristal-shine">
-  <img src="img/espejo.jpg" alt="Cabello negro liso con brillo frente al espejo del salón">
-  <div class="tx">
-    <div class="u">Terapia capilar</div>
-    <h2>Cristal Shine</h2>
-    <p>Nutrición y cuidado capilar para un cabello más sedoso, brillante y con un hermoso efecto espejo.</p>
-    <ol class="u">
+<section class="services pad" id="servicios">
+  <div class="shead">
+    <div><div class="lab soft">Índice · 08 servicios</div><h2>Servicios</h2></div>
+    <p class="soft">Todo lo que una pelinegra necesita, en un solo lugar. El precio se define tras valorar tu cabello. Toca un servicio para reservarlo.</p>
+  </div>
+  <ol class="idx" id="idx"></ol>
+  <img class="peek" id="peek" alt="" aria-hidden="true">
+</section>
+
+<section class="ritual pad" id="cristal-shine">
+  <div class="ph rv">
+    <img src="img/espejo.jpg" alt="Cabello negro liso con brillo frente al espejo del salón" loading="lazy">
+    <img src="img/liso-espalda.jpg" alt="Cabello negro largo y sedoso visto de espaldas" loading="lazy">
+  </div>
+  <div>
+    <div class="lab" style="color:#8a817a">Terapia insignia</div>
+    <h2 class="h2">Cristal <span class="it">Shine</span></h2>
+    <p class="lead">Nuestro ritual de nutrición para un cabello más sedoso, fuerte y con ese efecto espejo que se nota a metros.</p>
+    <ol class="steps lab">
       <li><span>Colágeno</span><span>Fuerza y suavidad</span></li>
       <li><span>Aceite de castor</span><span>Nutrición y brillo</span></li>
-      <li><span>Ideal con</span><span>Tinte negro</span></li>
+      <li><span>Sellado</span><span>Efecto espejo</span></li>
     </ol>
-    <a class="line-btn u" href="https://wa.me/573122260558?text=Hola%20Pelaxus%2C%20quiero%20informaci%C3%B3n%20de%20Cristal%20Shine" target="_blank" rel="noopener">Reservar Cristal Shine</a>
+    <a class="btn lab" href="https://wa.me/573122260558?text=Hola%20Pelaxus%2C%20quiero%20informaci%C3%B3n%20de%20Cristal%20Shine" target="_blank" rel="noopener">Reservar Cristal Shine <svg width="18" height="18" aria-hidden="true"><use href="#flecha"/></svg></a>
   </div>
 </section>
 
-<section class="sec pad" id="resultados">
-  <div class="strip-head">
-    <div><h2>Resultados reales</h2><p class="sub" style="margin:0">Clientas de Pelaxus, tal como salen del salón.</p></div>
-    <a class="u" href="https://www.instagram.com/pelaxus__/" target="_blank" rel="noopener">Ver más en Instagram</a>
+<section class="gallery pad" id="resultados">
+  <div class="shead">
+    <div><div class="lab soft">Sin filtros</div><h2 class="h2">Resultados</h2></div>
+    <p class="soft">Clientas de Pelaxus, tal como salen del salón.</p>
   </div>
-  <div class="strip">
-    <img src="img/salon.jpg" alt="Clienta sonriendo en el salón" loading="lazy">
-    <img src="img/ondas-chaqueta.jpg" alt="Cabello negro con ondas naturales" loading="lazy">
-    <img src="img/arco.jpg" alt="Cabello negro liso frente al espejo arqueado" loading="lazy">
-    <img src="img/liso-espalda.jpg" alt="Cabello negro largo y sedoso" loading="lazy">
+  <div class="mosaic">
+    <figure class="a rv"><img src="img/salon.jpg" alt="Clienta sonriendo en el salón" loading="lazy"><figcaption class="lab"><span>Tinte + liso</span><span class="soft">N°03</span></figcaption></figure>
+    <figure class="b rv"><img src="img/ondas-chaqueta.jpg" alt="Cabello negro con ondas naturales" loading="lazy"><figcaption class="lab"><span>Ondas</span><span class="soft">N°04</span></figcaption></figure>
+    <figure class="c rv"><img src="img/arco.jpg" alt="Cabello negro liso frente al espejo arqueado" loading="lazy"><figcaption class="lab"><span>Terapia capilar</span><span class="soft">N°05</span></figcaption></figure>
+    <figure class="d rv"><img src="img/tinte.jpg" alt="Cabello negro liso visto de espaldas" loading="lazy"><figcaption class="lab"><span>Negro intenso</span><span class="soft">N°06</span></figcaption></figure>
   </div>
+  <a class="btn lab more" href="https://www.instagram.com/pelaxus__/" target="_blank" rel="noopener">Ver más en Instagram <svg width="18" height="18" aria-hidden="true"><use href="#flecha"/></svg></a>
 </section>
 
 <section class="gift pad" id="regalo">
-  <div class="u">Temporada de Navidad</div>
-  <h2>Regala Pelaxus</h2>
-  <p>Regala (o regálate) una cita. Escríbenos y armamos el bono de regalo.</p>
-  <a class="u" href="https://wa.me/573122260558?text=Hola%20Pelaxus%2C%20quiero%20un%20bono%20de%20regalo" target="_blank" rel="noopener">Pedir bono de regalo</a>
+  <div>
+    <div class="lab soft">Temporada de regalos</div>
+    <h2 class="h2">Regala<br><span class="it">Pelaxus.</span></h2>
+    <p>Regala (o regálate) una cita. Escríbenos, elegimos juntas el servicio y te enviamos el bono listo para entregar.</p>
+    <div class="cta lab" style="margin-top:28px"><a class="btn solid" href="https://wa.me/573122260558?text=Hola%20Pelaxus%2C%20quiero%20un%20bono%20de%20regalo" target="_blank" rel="noopener">Pedir bono de regalo</a></div>
+  </div>
+  <a class="ticket" href="https://wa.me/573122260558?text=Hola%20Pelaxus%2C%20quiero%20un%20bono%20de%20regalo" target="_blank" rel="noopener" aria-label="Pedir bono de regalo">
+    <span class="lab" style="color:#8a817a">Bono de regalo</span>
+    <span class="wm">pela<em>x</em>us<svg class="strand" style="color:#c9a9a6;margin-left:6px" aria-hidden="true"><use href="#hebra"/></svg></span>
+    <span class="row lab"><span>Para: ti</span><span style="color:#8a817a">N°00</span></span>
+  </a>
 </section>
 
-<section class="sec pad info" id="visitanos">
-  <div><div class="u">Dirección</div><p>Cra 50 # 21-121, local 42<br>C.C. Urbanity, Medellín</p><p><a class="u" href="https://www.google.com/maps/search/?api=1&query=Cra%2050%20%2321-121%20Urbanity%20Medellin" target="_blank" rel="noopener">Cómo llegar</a></p></div>
-  <div><div class="u">Citas</div><p>WhatsApp o llamada<br>312 226 0558</p><p><a class="u" href="https://wa.me/573122260558" target="_blank" rel="noopener">Escribir</a></p></div>
-  <div><div class="u">Horario</div><p>Atención con cita previa. Escríbenos para confirmar disponibilidad.</p></div>
-  <div><div class="u">Síguenos</div><p>@pelaxus__</p><p><a class="u" href="https://www.instagram.com/pelaxus__/" target="_blank" rel="noopener">Instagram</a></p></div>
+<section class="visit pad" id="visitanos">
+  <div><div class="lab soft">Dirección</div><p>Cra 50 # 21-121, local 42<br>C.C. Urbanity, Medellín</p><p><a class="u lab" href="https://www.google.com/maps/search/?api=1&query=Cra%2050%20%2321-121%20Urbanity%20Medellin" target="_blank" rel="noopener">Cómo llegar</a></p></div>
+  <div><div class="lab soft">Citas</div><p>WhatsApp o llamada<br>312 226 0558</p><p><a class="u lab" href="https://wa.me/573122260558" target="_blank" rel="noopener">Escribir</a></p></div>
+  <div><div class="lab soft">Horario</div><p>Atención con cita previa. Escríbenos para confirmar disponibilidad.</p></div>
+  <div><div class="lab soft">Síguenos</div><p>@pelaxus__</p><p><a class="u lab" href="https://www.instagram.com/pelaxus__/" target="_blank" rel="noopener">Instagram</a></p></div>
 </section>
+
+</main>
 
 <footer class="pad">
-  <p class="big">PELAXUS</p>
-  <div class="row u"><span>Pelaxus Beauty Center</span><span>Especialistas en pelinegras · Medellín</span></div>
+  <p class="big" aria-label="Pelaxus">pela<em>x</em>us</p>
+  <div class="row lab"><span>Pelaxus Beauty Center · Especialistas en pelinegras</span><span>Medellín, Colombia</span><a href="#top">Volver arriba ↑</a></div>
 </footer>
 
-<a class="wa u" href="https://wa.me/573122260558?text=Hola%20Pelaxus%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">
+<a class="wa lab" href="https://wa.me/573122260558?text=Hola%20Pelaxus%2C%20quiero%20agendar%20una%20cita" target="_blank" rel="noopener">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
   WhatsApp
 </a>
@@ -206,20 +335,42 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;c
   const items=[
     ["Tinte negro","Negro intenso, parejo y duradero","tinte"],
     ["Terapias capilares","Nutrición y reparación profunda","arco"],
-    ["Liso pulido","Caída impecable, textura pulida","liso-espalda"],
-    ["Ondas","Movimiento y brillo","ondas-chaqueta"],
-    ["Uñas","Manicure y diseños",""],
+    ["Liso pulido","Caída impecable, textura de seda","liso-espalda"],
+    ["Ondas","Movimiento, volumen y brillo","ondas-chaqueta"],
+    ["Uñas","Manicure y diseños a tu medida",""],
     ["Cejas","Diseño que enmarca tu mirada",""],
-    ["Pestañas","Natural o dramática",""],
+    ["Pestañas","Naturales o dramáticas",""],
     ["Makeup","Eventos, fotos y ocasiones especiales",""]
   ];
-  document.getElementById("grid").innerHTML=items.map(([t,d,img])=>`<a class="item" href="${wa(t)}" target="_blank" rel="noopener">${img?`<div class="ph"><img src="img/${img}.jpg" alt="${t}" loading="lazy"></div>`:`<div class="ph txt"><b>${t}</b></div>`}<div class="meta u"><span>${t}</span><span>Reservar</span></div><p>${d}</p></a>`).join("");
-  const menu=document.getElementById("menu");
-  document.getElementById("open").addEventListener("click",()=>{menu.classList.add("open");document.getElementById("close").focus()});
-  const shut=()=>menu.classList.remove("open");
+  const idx=document.getElementById("idx");
+  idx.innerHTML=items.map(([t,d,img],i)=>`<li><a href="${wa(t)}" target="_blank" rel="noopener"${img?` data-img="img/${img}.jpg"`:""}><span class="n lab">${String(i+1).padStart(2,"0")}</span><span class="t">${t}</span><span class="d">${d}</span><span class="go lab"><span>Reservar</span><svg aria-hidden="true"><use href="#flecha"/></svg></span></a></li>`).join("");
+
+  // Vista previa de foto al pasar el cursor por el índice
+  const peek=document.getElementById("peek");
+  idx.addEventListener("pointermove",e=>{
+    const a=e.target.closest("a[data-img]");
+    if(!a||e.pointerType!=="mouse"){peek.classList.remove("on");return}
+    if(peek.getAttribute("src")!==a.dataset.img)peek.src=a.dataset.img;
+    peek.style.left=(e.clientX+150)+"px";peek.style.top=e.clientY+"px";
+    peek.classList.add("on");
+  });
+  idx.addEventListener("pointerleave",()=>peek.classList.remove("on"));
+
+  // Menú
+  const menu=document.getElementById("menu"),open=document.getElementById("open");
+  const shut=()=>{menu.classList.remove("open");open.setAttribute("aria-expanded","false")};
+  open.addEventListener("click",()=>{menu.classList.add("open");open.setAttribute("aria-expanded","true");document.getElementById("close").focus()});
   document.getElementById("close").addEventListener("click",shut);
   menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",shut));
   document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+
+  // Borde de cabecera al hacer scroll
+  const hd=document.getElementById("top");
+  addEventListener("scroll",()=>hd.classList.toggle("scrolled",scrollY>8),{passive:true});
+
+  // Aparición suave
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 }
 </script>
 </body>
